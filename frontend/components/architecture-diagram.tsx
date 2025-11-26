@@ -1,106 +1,179 @@
-import { ArrowRight, Database, Bot, Globe, Server, User, Zap, MessageSquare, Clock } from "lucide-react"
-import { Card } from "@/components/ui/card"
+"use client"
+
+import { Cloud, Database, Zap, MessageSquare, Clock, Server, Globe, Cpu } from "lucide-react"
+import { useState } from "react"
 
 export function ArchitectureDiagram() {
-  return (
-    <div className="w-full bg-background/50 p-6 rounded-lg border border-border">
-      <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
-        <Zap className="text-yellow-500" />
-        System Architecture Flow
-      </h2>
+    const [hoveredNode, setHoveredNode] = useState<string | null>(null)
 
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
-        {/* Layer 1: Data Sources */}
-        <div className="flex flex-col gap-4">
-          <div className="text-sm font-semibold text-center text-muted-foreground mb-2">1. Data Sources</div>
-          <Card className="p-4 bg-card/50 border-dashed border-primary/30 flex flex-col items-center gap-2">
-            <Globe className="h-8 w-8 text-blue-400" />
-            <span className="text-xs font-mono">Crypto APIs</span>
-            <span className="text-[10px] text-muted-foreground">CoinGecko/Binance</span>
-          </Card>
-          <Card className="p-4 bg-card/50 border-dashed border-primary/30 flex flex-col items-center gap-2">
-            <MessageSquare className="h-8 w-8 text-blue-400" />
-            <span className="text-xs font-mono">News Feeds</span>
-            <span className="text-[10px] text-muted-foreground">RSS / NewsAPI</span>
-          </Card>
-        </div>
+    const services = [
+        {
+            id: "workers",
+            name: "Cloudflare Workers",
+            icon: <Zap className="h-5 w-5" />,
+            color: "from-orange-500 to-orange-600",
+            description: "Serverless compute at the edge",
+            features: ["Edge computing", "Auto-scaling", "Zero cold starts"]
+        },
+        {
+            id: "cron",
+            name: "Cron Triggers",
+            icon: <Clock className="h-5 w-5" />,
+            color: "from-blue-500 to-blue-600",
+            description: "Scheduled jobs every 5 minutes",
+            features: ["News scraping", "Price updates", "Market analysis"]
+        },
+        {
+            id: "websocket",
+            name: "WebSocket (Durable Objects)",
+            icon: <MessageSquare className="h-5 w-5" />,
+            color: "from-purple-500 to-purple-600",
+            description: "Real-time bidirectional communication",
+            features: ["Live chat", "Instant updates", "Persistent connections"]
+        },
+        {
+            id: "ai",
+            name: "Workers AI",
+            icon: <Cpu className="h-5 w-5" />,
+            color: "from-green-500 to-green-600",
+            description: "On-demand AI inference",
+            features: ["Llama-3-8b", "Sentiment analysis", "Market insights"]
+        },
+        {
+            id: "kv",
+            name: "KV Storage",
+            icon: <Database className="h-5 w-5" />,
+            color: "from-cyan-500 to-cyan-600",
+            description: "Global key-value storage",
+            features: ["News cache", "Price history", "User sessions"]
+        },
+        {
+            id: "cdn",
+            name: "Cloudflare CDN",
+            icon: <Globe className="h-5 w-5" />,
+            color: "from-pink-500 to-pink-600",
+            description: "Global content delivery",
+            features: ["Static assets", "Edge caching", "DDoS protection"]
+        }
+    ]
 
-        {/* Arrow */}
-        <div className="hidden md:flex items-center justify-center">
-          <ArrowRight className="h-6 w-6 text-muted-foreground animate-pulse" />
-        </div>
-
-        {/* Layer 2: Cloudflare Workers (Backend) */}
-        <div className="flex flex-col gap-4">
-          <div className="text-sm font-semibold text-center text-muted-foreground mb-2">2. Cloudflare Workers</div>
-          <Card className="p-4 bg-orange-500/10 border-orange-500/50 flex flex-col items-center gap-3 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-1 bg-orange-500" />
-            <Clock className="h-6 w-6 text-orange-500" />
-            <div className="text-center">
-              <div className="text-sm font-bold text-orange-400">Cron Triggers</div>
-              <div className="text-[10px] text-muted-foreground">Fetch & Process Data (Every 15m)</div>
+    return (
+        <div className="w-full bg-gradient-to-br from-card/80 to-card/60 backdrop-blur-xl border border-border/50 rounded-xl p-8">
+            {/* Header */}
+            <div className="mb-8">
+                <h2 className="text-2xl font-bold mb-2 flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-orange-500/20 to-orange-600/20 flex items-center justify-center border border-orange-500/30">
+                        <Cloud className="h-6 w-6 text-orange-400" />
+                    </div>
+                    Cloudflare Serverless Architecture
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                    Distributed edge computing with real-time AI and data processing
+                </p>
             </div>
-          </Card>
 
-          <Card className="p-4 bg-blue-500/10 border-blue-500/50 flex flex-col items-center gap-3 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-1 bg-blue-500" />
-            <Server className="h-6 w-6 text-blue-500" />
-            <div className="text-center">
-              <div className="text-sm font-bold text-blue-400">WebSocket Server</div>
-              <div className="text-[10px] text-muted-foreground">Real-time Connection</div>
+            {/* Architecture Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                {services.map((service) => (
+                    <div
+                        key={service.id}
+                        className="group relative bg-gradient-to-br from-background/80 to-background/60 border border-border/50 rounded-xl p-5 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl cursor-pointer overflow-hidden"
+                        onMouseEnter={() => setHoveredNode(service.id)}
+                        onMouseLeave={() => setHoveredNode(null)}
+                    >
+                        {/* Gradient overlay on hover */}
+                        <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br ${service.color} opacity-5`} />
+
+                        {/* Glow effect */}
+                        <div className={`absolute -inset-[1px] rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm -z-10 bg-gradient-to-br ${service.color}`} style={{ opacity: hoveredNode === service.id ? 0.2 : 0 }} />
+
+                        <div className="relative z-10">
+                            {/* Icon & Title */}
+                            <div className="flex items-start gap-3 mb-3">
+                                <div className={`h-12 w-12 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center shadow-lg transition-all duration-300 group-hover:scale-110`}>
+                                    {service.icon}
+                                </div>
+                                <div className="flex-1">
+                                    <h3 className="font-semibold text-sm leading-tight">{service.name}</h3>
+                                    <p className="text-xs text-muted-foreground mt-1">{service.description}</p>
+                                </div>
+                            </div>
+
+                            {/* Features */}
+                            <div className="space-y-1.5 mt-4">
+                                {service.features.map((feature, idx) => (
+                                    <div key={idx} className="flex items-center gap-2 text-xs text-muted-foreground">
+                                        <div className={`h-1.5 w-1.5 rounded-full bg-gradient-to-br ${service.color}`} />
+                                        <span>{feature}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                ))}
             </div>
-          </Card>
-        </div>
 
-        {/* Arrow */}
-        <div className="hidden md:flex items-center justify-center">
-          <ArrowRight className="h-6 w-6 text-muted-foreground animate-pulse" />
-        </div>
+            {/* Data Flow Diagram */}
+            <div className="bg-gradient-to-br from-background/60 to-background/40 border border-border/30 rounded-xl p-6">
+                <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
+                    <Server className="h-4 w-4 text-primary" />
+                    System Data Flow
+                </h3>
+                <div className="flex flex-col gap-3 text-xs text-muted-foreground">
+                    <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2 font-mono bg-orange-500/10 text-orange-400 px-3 py-1.5 rounded-lg border border-orange-500/30">
+                            <Clock className="h-3 w-3" />
+                            Cron Trigger
+                        </div>
+                        <span>→</span>
+                        <span className="bg-muted/50 px-2 py-1 rounded">Scrape news & prices</span>
+                        <span>→</span>
+                        <div className="flex items-center gap-2 font-mono bg-cyan-500/10 text-cyan-400 px-3 py-1.5 rounded-lg border border-cyan-500/30">
+                            <Database className="h-3 w-3" />
+                            Store in KV
+                        </div>
+                    </div>
 
-        {/* Layer 3: AI & Storage */}
-        <div className="flex flex-col gap-4">
-          <div className="text-sm font-semibold text-center text-muted-foreground mb-2">3. Intelligence & Storage</div>
-          <Card className="p-4 bg-purple-500/10 border-purple-500/50 flex flex-col items-center gap-3">
-            <Bot className="h-8 w-8 text-purple-400" />
-            <div className="text-center">
-              <div className="text-sm font-bold text-purple-400">Workers AI</div>
-              <div className="text-[10px] text-muted-foreground">Llama-3 (Chat)</div>
-              <div className="text-[10px] text-muted-foreground">BGE (Embeddings)</div>
+                    <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-2 font-mono bg-purple-500/10 text-purple-400 px-3 py-1.5 rounded-lg border border-purple-500/30">
+                            <MessageSquare className="h-3 w-3" />
+                            User Query
+                        </div>
+                        <span>→</span>
+                        <div className="flex items-center gap-2 font-mono bg-orange-500/10 text-orange-400 px-3 py-1.5 rounded-lg border border-orange-500/30">
+                            <Zap className="h-3 w-3" />
+                            Worker
+                        </div>
+                        <span>→</span>
+                        <div className="flex items-center gap-2 font-mono bg-green-500/10 text-green-400 px-3 py-1.5 rounded-lg border border-green-500/30">
+                            <Cpu className="h-3 w-3" />
+                            AI Analysis
+                        </div>
+                        <span>→</span>
+                        <span className="bg-muted/50 px-2 py-1 rounded">Response</span>
+                    </div>
+                </div>
             </div>
-          </Card>
 
-          <Card className="p-4 bg-emerald-500/10 border-emerald-500/50 flex flex-col items-center gap-3">
-            <Database className="h-8 w-8 text-emerald-400" />
-            <div className="text-center">
-              <div className="text-sm font-bold text-emerald-400">Vectorize DB</div>
-              <div className="text-[10px] text-muted-foreground">Stores Knowledge (RAG)</div>
+            {/* Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                <div className="bg-gradient-to-br from-orange-500/10 to-orange-500/5 border border-orange-500/30 rounded-lg p-4">
+                    <div className="text-2xl font-bold text-orange-400 font-mono">~0ms</div>
+                    <div className="text-xs text-muted-foreground mt-1">Cold Start</div>
+                </div>
+                <div className="bg-gradient-to-br from-blue-500/10 to-blue-500/5 border border-blue-500/30 rounded-lg p-4">
+                    <div className="text-2xl font-bold text-blue-400 font-mono">5min</div>
+                    <div className="text-xs text-muted-foreground mt-1">Cron Interval</div>
+                </div>
+                <div className="bg-gradient-to-br from-purple-500/10 to-purple-500/5 border border-purple-500/30 rounded-lg p-4">
+                    <div className="text-2xl font-bold text-purple-400 font-mono">Real-time</div>
+                    <div className="text-xs text-muted-foreground mt-1">WebSocket</div>
+                </div>
+                <div className="bg-gradient-to-br from-green-500/10 to-green-500/5 border border-green-500/30 rounded-lg p-4">
+                    <div className="text-2xl font-bold text-green-400 font-mono">310+</div>
+                    <div className="text-xs text-muted-foreground mt-1">Edge Locations</div>
+                </div>
             </div>
-          </Card>
         </div>
-
-        {/* Arrow */}
-        <div className="hidden md:flex items-center justify-center">
-          <div className="flex flex-col items-center gap-1">
-            <ArrowRight className="h-6 w-6 text-muted-foreground animate-pulse" />
-            <span className="text-[10px] font-mono text-muted-foreground">JSON Stream</span>
-          </div>
-        </div>
-
-        {/* Layer 4: Client */}
-        <div className="flex flex-col justify-center h-full">
-          <div className="text-sm font-semibold text-center text-muted-foreground mb-2">4. User Interface</div>
-          <Card className="h-full max-h-[200px] p-4 bg-background border-border flex flex-col items-center justify-center gap-3 shadow-xl shadow-primary/5">
-            <User className="h-10 w-10 text-primary" />
-            <div className="text-center">
-              <div className="text-sm font-bold">Trading Dashboard</div>
-              <div className="text-[10px] text-muted-foreground">Next.js App (This UI)</div>
-              <div className="mt-2 text-[10px] bg-secondary px-2 py-1 rounded text-secondary-foreground">
-                Connects via WebSocket
-              </div>
-            </div>
-          </Card>
-        </div>
-      </div>
-    </div>
-  )
+    )
 }
